@@ -132,23 +132,35 @@ Services accessibles localement :
 
 ### 3. Interfaces d'administration
 
-#### Axon Server Dashboard
-Connexion du microservice `tp4-axon` au nœud Axon Server pour la gestion des commandes, requêtes et événements :
+#### Axon Server — Event Store & Commands
+Consultation des événements stockés (`AccountAggregate`) dans l'Event Store :
 
-![Axon Server Dashboard](images/03-axon-server.png)
+![Axon Server Event Store](images/03-axon-server-events.png)
 
-#### pgAdmin 4
-Interface web d'accès à la base `es-accounts_db` :
+Suivi des commandes traitées (`AddAccountCommand`, `CreditAccountCommand`, `DebitAccountCommand`) par `tp4-axon` :
 
-![pgAdmin 4](images/10-pgadmin.png)
+![Axon Server Commands](images/12-axon-server-commands.png)
+
+#### pgAdmin 4 — Consultation du Read Model (`es-accounts_db`)
+Requête SQL sur la table `account` :
+
+![pgAdmin 4 Account Table](images/10-pgadmin-accounts.png)
+
+Requête SQL sur la table `account_operation` :
+
+![pgAdmin 4 Account Operations Table](images/13-pgadmin-operations.png)
 
 ---
 
 ## Tests & Vérification
 
-### Swagger UI
+### Swagger UI — Endpoints & Exécution en direct
 
 ![Swagger UI](images/02-swagger-ui.png)
+
+Test de l'endpoint `GET /query/account/all` directement depuis Swagger UI (`200 OK`) :
+
+![Swagger UI Execute](images/11-swagger-execute.png)
 
 ### Scénario de test (Commandes, Event Store & Read Model)
 
